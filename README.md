@@ -1,87 +1,121 @@
 # Domain Name Generation & Evaluation – AI Engineer Homework
 
-## Overview
+## 🚀 Overview
 
-This project provides a full pipeline for generating, evaluating, and safety-checking business domain names using a fine-tuned Llama3 model and a FastAPI deployment.
+This project delivers a robust, end-to-end pipeline for **generating**, **evaluating**, and **safety-checking** business domain names using a fine-tuned Llama3 model and a production-ready FastAPI deployment.  
+It covers dataset creation, model training, benchmarking, edge case analysis, and a ready-to-use API for real-world integration.
 
 ---
 
-## Project Structure
+## 🗂️ Project Structure
 
 ```
 .
-├── experiments.ipynb
-├── domain_dataset_.json
+├── experiments.ipynb              # All experiments, data generation, fine-tuning, and evaluation
+├── domain_dataset_.json           # Synthetic dataset for training and evaluation
 └── fastapi-deployment/
     ├── app/
-    │   ├── main.py
-    │   ├── api/endpoints.py
-    │   ├── models/domain.py
-    │   ├── services/generator.py
-    │   └── utils/safety_filter.py
-    ├── requirements.txt
-    ├── Dockerfile
+    │   ├── main.py                # FastAPI app entry point
+    │   ├── api/endpoints.py       # API endpoints (domain generation, evaluation)
+    │   ├── models/domain.py       # Pydantic models for request/response
+    │   ├── services/generator.py  # Domain generation and scoring logic
+    │   └── utils/safety_filter.py # User input safety checking (Gemini)
+    ├── requirements.txt           # API dependencies
+    ├── Dockerfile                 # Containerization for deployment
     └── README.md
 ```
 
 ---
 
-## 1. Experiments Notebook (`experiments.ipynb`)
+## 1️⃣ Experiments Notebook (`experiments.ipynb`)
 
+- **Synthetic Dataset Creation:**  
+  Code to generate a realistic, diverse dataset of business descriptions and valid domain names.
 - **Fine-tuning Llama3:**  
-  Contains all code used for fine-tuning the Llama3 model on the domain name generation task, using a synthetic dataset.
-- **Inference Experiments:**  
-  Includes tests and analysis of the fine-tuned model's performance on various prompts.
-- **Edge Case Discovery & Analysis:**  
-  Protocol for analyzing edge cases and unexpected model behaviors.
-- **Open Source LLM Comparison:**  
-  Benchmarks and tests of several open-source LLMs for the domain name generation task.
+  Full pipeline for fine-tuning Llama3 on the domain generation task, including LoRA/QLoRA setup.
+- **LLM Benchmarking:**  
+  Comparison of open-source LLMs (Llama3, Qwen, Gemma, etc.) for the task, with automated and human-in-the-loop evaluation.
+- **Evaluation Protocol:**  
+  Automated metrics (accuracy, F1, confusion matrix) and LLM-as-a-Judge scoring using Gemini.
+- **Edge Case Discovery:**  
+  Systematic analysis of model weaknesses and recommendations for improvement.
 
 ---
 
-## 2. API Deployment (`fastapi-deployment/`)
+## 2️⃣ API Deployment (`fastapi-deployment/`)
 
 - **FastAPI Application:**  
-  Exposes the following features:
-  - Domain name generation from a business description.
-  - Automatic evaluation of generated domains (using Gemini).
-  - Safety check of user input (content filter).
+  - `/generate-domains`: Generate and evaluate domain names from a business description.
+  - Input safety filter using Gemini (blocks unsafe or prohibited content).
+  - Returns domain suggestions with confidence scores and explanations.
 - **Code Organization:**
-  - `services/generator.py`: domain generation and scoring logic.
-  - `utils/safety_filter.py`: user input safety checking.
-  - `api/endpoints.py`: FastAPI endpoints.
-  - `main.py`: application entry point.
+  - `services/generator.py`: Loads the fine-tuned Llama3 model and generates domains.
+  - `utils/safety_filter.py`: Uses Gemini to check for unsafe input.
+  - `api/endpoints.py`: REST API endpoints.
+  - `main.py`: FastAPI app entry point.
 - **Dockerfile:**  
-  For easy containerized deployment.
+  Build and deploy the API as a container for production use.
 
 ---
 
-## 3. Running the API Locally
+## ▶️ Quickstart: Running the API Locally
 
 ```bash
 cd fastapi-deployment
 pip install -r requirements.txt
+# Set your Gemini API key in the environment:
+export GOOGLE_API_KEY=your_gemini_api_key
 uvicorn app.main:app --reload
 ```
 
 ---
 
-## 4. Usage
+## 📡 Usage Example
 
-- **Main endpoint:**  
-  `/generate-domains`  
-  Accepts a business description, returns a list of suggested domains with confidence scores, and checks input safety.
+**Request:**
+```http
+POST /generate-domains
+Content-Type: application/json
+
+{
+  "business_description": "A premium subscription box for high-quality, single-origin coffee beans."
+}
+```
+
+**Response:**
+```json
+{
+  "suggestions": [
+    {"domain": "beancrate.com", "score": 0.92},
+    {"domain": "originbrew.io", "score": 0.89},
+    ...
+  ],
+  "status": "success"
+}
+```
+
+- Unsafe or inappropriate input will be blocked by the safety filter.
 
 ---
 
-## 5. Notes
+## 📝 Notes
 
-- Gemini API keys must be set as environment variables for production use.
-- The fine-tuned Llama3 model is loaded automatically when the API starts.
-- See the notebook for full methodology and analysis details.
+- **API keys:**  
+  Set your Gemini API key as an environment variable (`GOOGLE_API_KEY`).  
+  Never commit secrets or `.env` files to version control.
+- **Model loading:**  
+  The fine-tuned Llama3 model is loaded automatically when the API starts.
+- **Reproducibility:**  
+  All experiments and evaluation protocols are documented in the notebook.
+- **Extensibility:**  
+  The pipeline can be adapted to other LLMs or business naming tasks.
 
 ---
 
-## Author
+## 👨‍💻 Author
 
 Achref – AI Engineer Homework
+
+---
+
+*For full methodology, experiments, and analysis, see `experiments.ipynb`.*
