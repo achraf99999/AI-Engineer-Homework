@@ -1,6 +1,0 @@
-FastAPI
-uvicorn
-pydantic
-python-multipart
-httpx
-requests
